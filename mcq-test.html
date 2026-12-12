@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="test-access.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ Test | Your Physics Center</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 160px;
+    }
+
+    body {
+      margin: 0;
+      background: white;
+      color: #102b50;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 6px;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 20px 32px;
+      background: rgba(245, 248, 252, 0.9);
+    }
+
+    .logo {
+      flex-shrink: 0;
+      padding: 12px 24px;
+      border: 2px solid #102b50;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .logo strong {
+      display: block;
+      font-size: 36px;
+      font-weight: 400;
+      letter-spacing: 7px;
+      line-height: 1.3;
+    }
+
+    .logo span {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    nav a {
+      padding: 10px;
+      font-size: 24px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+      text-underline-offset: 8px;
+    }
+
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 210px 24px 80px;
+    }
+
+    .page-label {
+      margin: 0 0 12px;
+      text-align: center;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 48px;
+      text-align: center;
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 400;
+      letter-spacing: 4px;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .feature-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .start-button {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      background: #102b50;
+      color: white;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    .start-button:hover {
+      background: #1d4ed8;
+    }
+
+    .revision-section {
+      margin-top: 80px;
+      padding-top: 40px;
+      border-top: 1px solid #c4d6ec;
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 400;
+    }
+
+    dl {
+      margin: 24px 0;
+    }
+
+    dt {
+      margin-top: 24px;
+      font-weight: bold;
+    }
+
+    dd {
+      margin: 6px 0 0;
+      color: #405773;
+    }
+
+    .home-link {
+      display: inline-block;
+      margin-top: 32px;
+      text-underline-offset: 5px;
+    }
+
+    footer {
+      padding: 36px 24px;
+      background: #102b50;
+      color: white;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    footer a {
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 650px) {
+      .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px 20px;
+      }
+
+      .logo {
+        padding: 8px 14px;
+      }
+
+      .logo strong {
+        font-size: 28px;
+        letter-spacing: 5px;
+      }
+
+      .logo span {
+        letter-spacing: 1px;
+      }
+
+      nav {
+        width: 100%;
+        gap: 24px;
+      }
+
+      nav a {
+        padding: 4px 0;
+        font-size: 18px;
+      }
+
+      main {
+        padding-top: 240px;
+      }
+
+      html {
+        scroll-padding-top: 220px;
+      }
+
+      h1 {
+        letter-spacing: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  .footer-policy-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px 40px;width:100%;margin:24px 0 0;padding:0}
+.footer-policy-links a{display:inline-block;padding:6px 0;color:inherit;background:transparent;font-family:Arial,sans-serif;font-size:16px;line-height:1.6;font-weight:400;letter-spacing:0;text-transform:none;text-decoration:none}
+.footer-policy-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.footer-policy-links a:focus-visible{outline:3px solid #93c5fd;outline-offset:4px}.site-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px 40px;padding:32px;background:#102b50;color:white;font-family:Arial,sans-serif;font-size:16px;line-height:1.7}
+.site-footer .footer-policy-links{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:16px 32px;width:auto;margin:0;padding:0;flex:0 1 auto}
+.site-footer .footer-bio{flex:1 1 520px;max-width:none;margin:0;text-align:right}
+@media(max-width:650px){.site-footer{padding:28px 20px}.site-footer .footer-bio{flex-basis:100%}}.site-footer .footer-notice{flex:0 0 100%;width:100%;text-align:right;font-size:14px;line-height:1.7}
+.site-footer .footer-notice p{margin:4px 0 0}.test-feature + .test-feature{margin-top:80px;padding-top:64px;border-top:1px solid #d7e1ee}
+.test-feature h2{margin:0 0 48px;text-align:center;font-size:clamp(32px,5vw,56px);font-weight:400;letter-spacing:4px;line-height:1.2;text-transform:uppercase}
+@media(max-width:650px){.test-feature + .test-feature{margin-top:56px;padding-top:40px}.test-feature h2{letter-spacing:2px}}</style>
+<link rel="stylesheet" href="mcq.css"></head>
+
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html" aria-label="Your Physics Center home">
+      <strong>PHYSICS</strong>
+      <span>YOUR PHYSICS CENTER</span>
+    </a>
+
+    <nav aria-label="Revision resources">
+      <a href="test.html">Test</a>
+      <a href="revision.html">Revision</a>
+    </nav>
+  </header>
+
+    <main class="mcq-page">
+  <div class="mcq-panel-header">
+    <h1>Your MCQ Test</h1>
+    <a class="mcq-panel-close" href="igcse-test.html" aria-label="Close and return to IGCSE Test" title="Back to IGCSE Test">&times;</a>
+  </div>
+  <div class="mcq-panel-body">
+  <section id="module-screen" aria-labelledby="module-heading">
+<h2 id="module-heading" tabindex="-1">Choose your topics</h2>
+<form id="topic-selection-form">
+<fieldset class="topic-fieldset"><legend>Select one or more topics</legend>
+<div class="topic-sections">
+<details class="topic-section section-1">
+<summary><span class="section-toggle" aria-hidden="true"></span><span>Section 1 Motion, Force and Material</span></summary>
+<div class="section-topics">
+<label class="topic-card"><input type="checkbox" name="topic" value="1.1"><span>1.1 Physical quantities and measurement techniques</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="1.2"><span>1.2 Motion</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="1.3"><span>1.3 Mass and weight</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="1.4"><span>1.4 Density</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="1.5"><span>1.5 Forces</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="1.6"><span>1.6 Momentum</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="1.7"><span>1.7 Energy, work and power</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="1.8"><span>1.8 Pressure</span></label>
+</div>
+</details>
+<details class="topic-section section-2">
+<summary><span class="section-toggle" aria-hidden="true"></span><span>Section 2 Thermal Physics</span></summary>
+<div class="section-topics">
+<label class="topic-card"><input type="checkbox" name="topic" value="2.1"><span>2.1 Kinetic particle model of matter</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="2.2"><span>2.2 Thermal properties and temperature</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="2.3"><span>2.3 Transfer of thermal energy</span></label>
+</div>
+</details>
+<details class="topic-section section-3">
+<summary><span class="section-toggle" aria-hidden="true"></span><span>Section 3 Wave</span></summary>
+<div class="section-topics">
+<label class="topic-card"><input type="checkbox" name="topic" value="3.1"><span>3.1 General properties of waves</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="3.2"><span>3.2 Light</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="3.3"><span>3.3 Electromagnetic spectrum</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="3.4"><span>3.4 Sound</span></label>
+</div>
+</details>
+<details class="topic-section section-4">
+<summary><span class="section-toggle" aria-hidden="true"></span><span>Section 4 Electricity and Magnet</span></summary>
+<div class="section-topics">
+<label class="topic-card"><input type="checkbox" name="topic" value="4.1"><span>4.1 Simple phenomena of magnetism</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="4.2"><span>4.2 Electrical quantities</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="4.3"><span>4.3 Electric circuits</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="4.4"><span>4.4 Electrical safety</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="4.5"><span>4.5 Electromagnetic effects</span></label>
+</div>
+</details>
+<details class="topic-section section-5">
+<summary><span class="section-toggle" aria-hidden="true"></span><span>Section 5 Particle and Radiation</span></summary>
+<div class="section-topics">
+<label class="topic-card"><input type="checkbox" name="topic" value="5.1"><span>5.1 The nuclear model of the atom</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="5.2"><span>5.2 Radioactivity</span></label>
+</div>
+</details>
+<details class="topic-section section-6">
+<summary><span class="section-toggle" aria-hidden="true"></span><span>Section 6 Astrophysics</span></summary>
+<div class="section-topics">
+<label class="topic-card"><input type="checkbox" name="topic" value="6.1"><span>6.1 The Earth and the Solar System</span></label>
+<label class="topic-card"><input type="checkbox" name="topic" value="6.2"><span>6.2 Stars and the Universe</span></label>
+</div>
+</details>
+</div></fieldset>
+<p id="topic-selection-status" role="status" aria-live="polite"></p>
+<div class="topic-actions"><button class="mcq-button secondary" type="button" id="select-all-topics">Select All</button><button class="mcq-button secondary" type="button" id="clear-topics">Clear</button><button class="mcq-button" type="submit">Continue</button></div>
+</form>
+</section>
+
+  <section id="setup-screen" hidden aria-labelledby="setup-heading">
+    <button class="mcq-button secondary" id="back-modules" type="button">Back to Topics</button>
+    <h2 id="setup-heading" tabindex="-1"></h2>
+    <p id="chosen-topics"></p>
+<p id="available-count"></p>
+    <div class="setup-card">
+      <form id="count-form">
+        <label for="question-count">Number of test questions</label>
+        <select id="question-count" name="question-count">
+          <option value="1">1</option><option value="2">2</option>
+          <option value="3">3</option><option value="4">4</option>
+          <option value="5">5</option><option value="6">6</option>
+          <option value="7">7</option><option value="8">8</option>
+          <option value="9">9</option><option value="10">10</option>
+          <option value="11">11</option><option value="12">12</option>
+          <option value="13">13</option><option value="14">14</option>
+          <option value="15">15</option><option value="16">16</option>
+          <option value="17">17</option><option value="18">18</option>
+          <option value="19">19</option><option value="20">20</option>
+        </select>
+        <button class="mcq-button" id="start-mcq" type="submit">Start Test</button>
+      </form>
+      <div class="browse-choice">
+        <button class="mcq-button secondary" id="browse-mcq" type="button">View All Questions</button>
+        <p>Browse the selected topics and their mark schemes. Answer selection is disabled.</p>
+      </div>
+      <p id="setup-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="workspace-screen" hidden aria-labelledby="workspace-heading">
+    <div class="workspace-toolbar">
+      <div><h2 id="workspace-heading" tabindex="-1"></h2><p id="mode-label"></p></div>
+      <div class="mcq-actions">
+        <button class="mcq-button secondary" id="back-setup" type="button">Back</button>
+        <button class="mcq-button" id="end-mcq" type="button">End Test &amp; View Results</button>
+      </div>
+    </div>
+    <div class="mcq-layout">
+      <aside class="question-sidebar" aria-label="Question list">
+        <div class="sidebar-heading">
+          <div><strong>Questions</strong><span id="list-count"></span></div>
+          <button type="button" id="continue-question">Continue</button>
+        </div>
+        <div id="question-list"></div>
+      </aside>
+      <div class="question-viewer" id="question-viewer">
+        <div class="content-window-bar">
+          <strong>Content window</strong>
+          <button type="button" id="expand-viewer" aria-label="Expand question window" title="Expand question window">
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
+          </button>
+        </div>
+        <div class="mcq-tabs" role="tablist" aria-label="Question content">
+          <button type="button" id="question-tab" role="tab" aria-selected="true" aria-controls="question-panel">Question</button>
+          <button type="button" id="mark-tab" role="tab" aria-selected="false" aria-controls="mark-panel" tabindex="-1">Mark Scheme</button>
+        </div>
+        <p id="mcq-progress" class="mcq-progress" aria-live="polite"></p>
+        <p id="viewer-status" role="status" hidden></p>
+        <div id="question-panel" role="tabpanel" aria-labelledby="question-tab">
+          <h3 id="question-title" tabindex="-1"></h3>
+          <div id="question-content"></div>
+          <fieldset id="options-fieldset">
+            <legend>Answer choices</legend>
+            <div id="mcq-options"></div>
+          </fieldset>
+        </div>
+        <div id="mark-panel" role="tabpanel" aria-labelledby="mark-tab" hidden></div>
+        <div class="mcq-pagination">
+          <button class="mcq-button secondary" id="previous-mcq" type="button">Previous</button>
+          <button class="mcq-button" id="next-mcq" type="button">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mcq-results" hidden aria-labelledby="results-heading">
+    <h2 id="results-heading" tabindex="-1">Your Results</h2>
+    <p id="mcq-score" role="status"></p>
+    <div id="mcq-review"></div>
+    <button class="mcq-button" id="restart-mcq" type="button">Back to Test Setup</button>
+  </section>
+  </div>
+</main>
+
+  <footer class="site-footer">
+  <nav class="footer-policy-links" aria-label="Legal information">
+    <a href="legal-terms.html">Legal Terms</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+  <p class="footer-bio">© Mr Shu Gu, PGCE, QTS, MA, BSc, Teacher of Physics, EDT Gold Tutor</p>
+  <div class="footer-notice">
+    <p>© 2026 All Rights Reserved.</p>
+    <p>For students' personal, non-commercial revision only. No unauthorised copying, redistribution, commercial use or resale.</p>
+  </div></footer>
+<script src="mcq-bank.js"></script><script src="mcq.js"></script></body>
+</html>
+
+
+
+
+
+
+

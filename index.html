@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Physics Studio</title>
+  <title>Your Physics Center</title>
 
   <style>
     * {
@@ -12,37 +12,52 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 30px;
+      scroll-padding-top: 160px;
     }
 
     body {
       margin: 0;
-      color: #111;
-      background: #fff;
+      background: white;
+      color: #102b50;
       font-family: Arial, sans-serif;
       font-size: 16px;
+      line-height: 1.6;
     }
 
-    .hero {
-  background: linear-gradient(135deg, #e0f2fe, #93c5fd, #2563eb);
-  min-height: 100vh;
-}
+    a {
+      color: inherit;
+    }
 
+    button {
+      font: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 5px;
+    }
+
+    /* 固定在屏幕顶部的导航 */
     .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 32px;
-      padding: 24px 32px;
+      gap: 24px;
+      padding: 20px 32px;
+      background: rgba(245, 248, 252, 0.85);
     }
 
     .logo {
       display: block;
       flex-shrink: 0;
-      border: 2px solid #111;
-      padding: 12px 20px;
-      color: #111;
-      background: #ffffff70;
+      padding: 12px 24px;
+      border: 2px solid #102b50;
       text-align: center;
       text-decoration: none;
     }
@@ -52,96 +67,640 @@
       font-size: 36px;
       font-weight: 400;
       letter-spacing: 7px;
+      line-height: 1.3;
     }
 
     .logo span {
       display: block;
       margin-top: 6px;
       font-size: 14px;
-      letter-spacing: 5px;
-    }
-
-    nav {
-      display: flex;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 20px 30px;
-      padding-top: 16px;
-    }
-
-    nav a {
-      color: #111;
-      font-size: 16px;
-      line-height: 1.5;
       letter-spacing: 2px;
-      text-decoration: none;
-      text-transform: uppercase;
-      background: #ffffffb8;
-      padding: 6px 8px;
     }
 
-    nav a:hover {
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .dropdown {
+      position: relative;
+    }
+
+    .course-button {
+      display: block;
+      padding: 16px 24px;
+      border: 0;
+      background: transparent;
+      color: #102b50;
+      font-size: 30px;
+      letter-spacing: 4px;
+      cursor: pointer;
+    }
+
+    .course-button:hover,
+    .course-button[aria-expanded="true"] {
       text-decoration: underline;
-      text-underline-offset: 6px;
+      text-underline-offset: 10px;
     }
 
-    a:focus-visible {
-      outline: 3px solid #2457b3;
-      outline-offset: 5px;
+    .dropdown-panel {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 280px;
+      padding: 12px;
+      border: 1px solid #c4d6ec;
+      border-radius: 6px;
+      background: #f8fbff;
+      box-shadow: 0 16px 40px #102b5026;
+    }
+
+    .dropdown-panel[hidden] {
+      display: none;
+    }
+
+    .dropdown-panel a {
+      display: block;
+      padding: 14px 16px;
+      border-radius: 4px;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    .dropdown-panel a:hover,
+    .dropdown-panel a:focus-visible {
+      background: #dbeafe;
+    }
+
+    /* 第一屏：大图片，图片缺失时显示蓝色渐变 */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      background-color: #93c5fd;
+      background-image:
+        url("physics.png"),
+        linear-gradient(135deg, #e0f2fe, #93c5fd, #2563eb);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* 图片下面的文字介绍 */
+    .intro {
+      max-width: 1100px;
+      margin: auto;
+      padding: 90px 24px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 24px;
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 28px;
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .intro-text {
+      max-width: 800px;
+      margin: auto;
+      color: #405773;
+      font-size: 20px;
+      line-height: 1.9;
     }
 
     main {
-      max-width: 1100px;
+      max-width: 1150px;
       margin: auto;
-      padding: 40px 24px;
+      padding: 0 24px 80px;
     }
 
-    section {
-      padding: 48px 0;
-      border-bottom: 1px solid #ddd;
+    .course-section {
+      padding-top: 56px;
     }
 
-    h2 {
-      font-size: 30px;
+    .course-heading {
+      margin-bottom: 28px;
+    }
+
+    .course-heading h2 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 5vw, 42px);
       font-weight: 400;
     }
 
-    section p {
-      line-height: 1.7;
-      color: #444;
+    .course-heading p {
+      margin: 0;
+      color: #405773;
+      font-size: 18px;
     }
 
-    @media (max-width: 800px) {
-      .topbar {
-        flex-direction: column;
-        padding: 20px;
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .resource-card {
+      padding: 28px;
+      border: 1px solid #c4d6ec;
+      border-radius: 12px;
+      background: #f7faff;
+    }
+
+    .resource-card:target {
+      outline: 3px solid #2563eb;
+      outline-offset: 4px;
+    }
+
+    .resource-card h3 {
+      margin: 0 0 12px;
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .resource-card p {
+      margin: 0 0 20px;
+      color: #405773;
+    }
+
+    .resource-status {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: #e3edff;
+      color: #254d83;
+      font-size: 14px;
+    }
+
+    .back-top {
+      display: inline-block;
+      margin-top: 24px;
+      text-underline-offset: 5px;
+    }
+
+    .teacher-footer {
+      padding: 36px 24px;
+      background: #102b50;
+      color: white;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .teacher-footer p {
+      max-width: 1200px;
+      margin: auto;
+      line-height: 2;
+    }
+
+    .teacher-footer a {
+      overflow-wrap: anywhere;
+      text-underline-offset: 4px;
+    }
+
+    @media (max-width: 650px) {
+      html {
+        scroll-padding-top: 220px;
       }
 
-      nav {
-        justify-content: flex-start;
-        gap: 16px;
+      .topbar {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px 20px;
+      }
+
+      .logo {
+        padding: 8px 14px;
       }
 
       .logo strong {
         font-size: 28px;
+        letter-spacing: 5px;
+      }
+
+      .logo span {
+        font-size: 14px;
+        letter-spacing: 1px;
+      }
+
+      .top-nav {
+        position: relative;
+        width: 100%;
+        gap: 24px;
+      }
+
+      .dropdown {
+        position: static;
+      }
+
+      .course-button {
+        padding: 6px 16px;
+        font-size: 24px;
+      }
+
+      .dropdown-panel {
+        left: 0;
+        right: auto;
+        width: 100%;
+        max-height: 55vh;
+        overflow-y: auto;
+      }
+
+      .intro {
+        padding: 56px 24px;
+      }
+
+      .resource-grid {
+        grid-template-columns: 1fr;
       }
     }
-  body {
-  background: linear-gradient(135deg, #e0f2fe, #93c5fd, #2563eb);
-  min-height: 100vh;
-  }  
-  </style>
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+    .recommended {
+  padding: 72px 0;
+  text-align: center;
+}
+
+.recommended h2 {
+  margin: 0 0 48px;
+  font-size: clamp(24px, 4vw, 36px);
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.website-links {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+}
+
+.website-links a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 180px;
+  text-decoration: none;
+}
+
+.website-links img {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+
+.website-links span {
+  font-size: 18px;
+}
+
+.website-links a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.course-section {
+  display: none;
+}
+  .footer-policy-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px 40px;width:100%;margin:24px 0 0;padding:0}
+.footer-policy-links a{display:inline-block;padding:6px 0;color:inherit;background:transparent;font-family:Arial,sans-serif;font-size:16px;line-height:1.6;font-weight:400;letter-spacing:0;text-transform:none;text-decoration:none}
+.footer-policy-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.footer-policy-links a:focus-visible{outline:3px solid #93c5fd;outline-offset:4px}.site-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px 40px;padding:32px;background:#102b50;color:white;font-family:Arial,sans-serif;font-size:16px;line-height:1.7}
+.site-footer .footer-policy-links{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:16px 32px;width:auto;margin:0;padding:0;flex:0 1 auto}
+.site-footer .footer-bio{flex:1 1 520px;max-width:none;margin:0;text-align:right}
+@media(max-width:650px){.site-footer{padding:28px 20px}.site-footer .footer-bio{flex-basis:100%}}.site-footer .footer-notice{flex:0 0 100%;width:100%;text-align:right;font-size:14px;line-height:1.7}
+.site-footer .footer-notice p{margin:4px 0 0}.top-nav .test-nav-link{display:block;padding:16px 24px;background:transparent;color:#102b50;font-family:Arial,sans-serif;font-size:30px;line-height:1.6;letter-spacing:4px;text-decoration:none;text-transform:uppercase}
+.top-nav .test-nav-link:hover,.top-nav .test-nav-link[aria-current="page"]{text-decoration:underline;text-underline-offset:10px}
+.top-nav{flex-wrap:wrap}
+@media(max-width:650px){.top-nav{gap:16px}.top-nav .test-nav-link{padding:6px 12px;font-size:24px}}</style>
 </head>
 
 <body>
+  <header class="topbar">
+    <a class="logo" href="#home" aria-label="Your Physics Center home">
+      <strong>PHYSICS</strong>
+      <span>YOUR PHYSICS CENTER</span>
+    </a>
 
-  <header class="hero" id="home">
-    <div class="topbar">
-      <a class="logo" href="#home" aria-label="Physics Studio home">
-        <strong>PHYSICS</strong>
-        <span>IGCSE STUDIO</span>
-      </a>
+    <nav class="top-nav" aria-label="Course resources">
+<a class="test-nav-link" href="test.html">Test</a>
+  <div class="dropdown">
+    <button
+      class="course-button"
+      type="button"
+      aria-label="IGCSE Physics resources"
+      aria-expanded="false"
+      aria-controls="ig-menu"
+    >IG</button>
 
-      <nav aria-label="Main navigation">
-        <a href="#notes">Revision Notes</a>
-        <a href="#papers
+    <div class="dropdown-panel" id="ig-menu" hidden>
+      <a href="ig-notes.html">Revision Notes</a>
+      <a href="#ig-papers">Past Paper Questions</a>
+      <a href="#ig-simulations">Simulations</a>
+      <a href="#ig-extras">Extra Materials</a>
+    </div>
+  </div>
+<div class="dropdown">
+    <button
+      class="course-button"
+      type="button"
+      aria-label="A Level Physics resources"
+      aria-expanded="false"
+      aria-controls="al-menu"
+    >AL</button>
+
+    <div class="dropdown-panel" id="al-menu" hidden>
+      <a href="#al-notes">Revision Notes</a>
+      <a href="#al-papers">Past Paper Questions</a>
+      <a href="#al-simulations">Simulations</a>
+      <a href="#al-extras">Extra Materials</a>
+    </div>
+  </div>
+</nav>
+    </nav>
+  </header>
+
+  <!-- 首页大图 -->
+  <div class="hero" id="home" role="img"
+       aria-label="Physics Center cover image"></div>
+
+  <!-- 图片之后才显示文字 -->
+  <main>
+    <div class="intro">
+      <p class="eyebrow">Explore · Understand · Apply</p>
+      <h1>Welcome to Your Physics Center</h1>
+
+      <p class="intro-text">
+        A space for IGCSE and A Level Physics.
+        Build your understanding with revision notes,
+        practise past paper questions, explore simulations
+        and discover extra learning materials.
+        Choose IG or AL from the menu above to get started.
+      </p>
+    </div>
+    <section class="recommended" aria-labelledby="recommended-title">
+  <h2 id="recommended-title">Recommended Websites</h2>
+
+  <div class="website-links">
+    <a
+      href="https://www.gradegorilla.com/micro/circuits/M_static.php"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img src="gradegorilla.png" alt="Gradegorilla">
+      <span>Gradegorilla</span>
+    </a>
+
+    <a
+      href="https://www.savemyexams.com/us/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img src="savemyexams.png" alt="Save My Exams">
+      <span>Save My Exams</span>
+    </a>
+
+    <a
+      href="https://www.physicsandmathstutor.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <img src="pmt.png" alt="PMT">
+      <span>PMT</span>
+    </a>
+  </div>
+</section>
+
+    <section class="course-section" aria-labelledby="ig-title">
+      <div class="course-heading">
+        <h2 id="ig-title">IGCSE Physics</h2>
+        <p>Build strong foundations and develop your exam skills.</p>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource-card" id="ig-notes" tabindex="-1">
+          <h3>Revision Notes</h3>
+          <p>
+            Clear explanations, key equations and summaries
+            organised by topic.
+          </p>
+          <span class="resource-status">Coming soon</span>
+        </article>
+
+        <article class="resource-card" id="ig-papers" tabindex="-1">
+          <h3>Past Paper Questions</h3>
+          <p>
+            Practise exam questions and learn how to structure
+            your answers.
+          </p>
+          <span class="resource-status">Coming soon</span>
+        </article>
+
+        <article class="resource-card" id="ig-simulations" tabindex="-1">
+          <h3>Simulations</h3>
+          <p>
+            Investigate forces, waves and circuits
+            through interactive activities.
+          </p>
+          <span class="resource-status">Coming soon</span>
+        </article>
+
+        <article class="resource-card" id="ig-extras" tabindex="-1">
+          <h3>Extra Materials</h3>
+          <p>
+            Explore videos, formula sheets and additional
+            learning resources.
+          </p>
+          <span class="resource-status">Coming soon</span>
+        </article>
+      </div>
+
+      <a class="back-top" href="#home">Back to top</a>
+    </section>
+
+    <section class="course-section" aria-labelledby="al-title">
+      <div class="course-heading">
+        <h2 id="al-title">A Level Physics</h2>
+        <p>Deepen your understanding and develop your problem-solving skills.</p>
+      </div>
+
+      <div class="resource-grid">
+        <article class="resource-card" id="al-notes" tabindex="-1">
+          <h3>Revision Notes</h3>
+          <p>
+            Explore advanced concepts, mathematical methods
+            and essential equations.
+          </p>
+          <span class="resource-status">Coming soon</span>
+        </article>
+
+        <article class="resource-card" id="al-papers" tabindex="-1">
+          <h3>Past Paper Questions</h3>
+          <p>
+            Develop your exam technique with calculations,
+            explanations and data analysis.
+          </p>
+          <span class="resource-status">Coming soon</span>
+        </article>
+
+        <article class="resource-card" id="al-simulations" tabindex="-1">
+          <h3>Simulations</h3>
+          <p>
+            Explore models of fields, oscillations, waves
+            and other physics concepts.
+          </p>
+          <span class="resource-status">Coming soon</span>
+        </article>
+
+        <article class="resource-card" id="al-extras" tabindex="-1">
+          <h3>Extra Materials</h3>
+          <p>
+            Find practical guidance, further reading
+            and additional study resources.
+          </p>
+          <span class="resource-status">Coming soon</span>
+        </article>
+      </div>
+
+      <a class="back-top" href="#home">Back to top</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <nav class="footer-policy-links" aria-label="Legal information">
+    <a href="legal-terms.html">Legal Terms</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+  <p class="footer-bio">© Mr Shu Gu, PGCE, QTS, MA, BSc, Teacher of Physics, EDT Gold Tutor</p>
+  <div class="footer-notice">
+    <p>© 2026 All Rights Reserved.</p>
+    <p>For students' personal, non-commercial revision only. No unauthorised copying, redistribution, commercial use or resale.</p>
+  </div></footer>
+
+  <script>
+    const dropdowns = [...document.querySelectorAll(".dropdown")];
+
+    function setOpen(dropdown, open) {
+      dropdown.querySelector("button")
+        .setAttribute("aria-expanded", String(open));
+
+      dropdown.querySelector(".dropdown-panel").hidden = !open;
+    }
+
+    function closeAll() {
+      dropdowns.forEach(dropdown => setOpen(dropdown, false));
+    }
+
+    function openDropdown(dropdown) {
+      closeAll();
+      setOpen(dropdown, true);
+    }
+
+    dropdowns.forEach(dropdown => {
+      const button = dropdown.querySelector("button");
+      const panel = dropdown.querySelector(".dropdown-panel");
+
+      let hoverOpened = false;
+
+      dropdown.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") {
+          hoverOpened = true;
+          openDropdown(dropdown);
+        }
+      });
+
+      dropdown.addEventListener("pointerleave", event => {
+        if (
+          event.pointerType === "mouse" &&
+          !dropdown.contains(document.activeElement)
+        ) {
+          setOpen(dropdown, false);
+        }
+
+        hoverOpened = false;
+      });
+
+      button.addEventListener("click", () => {
+        if (hoverOpened) {
+          hoverOpened = false;
+          return;
+        }
+
+        const isOpen =
+          button.getAttribute("aria-expanded") === "true";
+
+        if (isOpen) {
+          setOpen(dropdown, false);
+        } else {
+          openDropdown(dropdown);
+        }
+      });
+
+      button.addEventListener("keydown", event => {
+        if (event.key === "ArrowDown") {
+          event.preventDefault();
+          openDropdown(dropdown);
+          panel.querySelector("a").focus();
+        }
+      });
+
+      dropdown.addEventListener("focusout", event => {
+        if (!dropdown.contains(event.relatedTarget)) {
+          setOpen(dropdown, false);
+        }
+      });
+
+      panel.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+          const target =
+           link.hash ? document.getElementById(link.hash.slice(1)) : null;
+
+          closeAll();
+
+          if (target) {
+            target.focus({ preventScroll: true });
+          }
+        });
+      });
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".dropdown")) {
+        closeAll();
+      }
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        const activeDropdown = dropdowns.find(dropdown =>
+          dropdown.contains(document.activeElement)
+        );
+
+        closeAll();
+
+        if (activeDropdown) {
+          activeDropdown.querySelector("button").focus();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
