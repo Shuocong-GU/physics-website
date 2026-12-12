@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Definition Revision | Your Physics Center</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: #102b50;
+      background: #f5f8fc;
+      font: 18px/1.7 Arial, sans-serif;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 24px 32px;
+      background: white;
+      border-bottom: 1px solid #d7e1ee;
+    }
+
+    .logo {
+      color: #102b50;
+      text-decoration: none;
+      border: 2px solid #102b50;
+      padding: 10px 20px;
+      text-align: center;
+    }
+
+    .logo strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: 5px;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #102b50;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    nav a[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 8px;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 64px 24px 80px;
+      min-height: 70vh;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .intro {
+      margin-bottom: 40px;
+      color: #405773;
+    }
+
+    details {
+      margin-bottom: 14px;
+      border: 1px solid #d7e1ee;
+      border-radius: 8px;
+      background: white;
+      overflow: hidden;
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 22px 24px;
+      list-style: none;
+      cursor: pointer;
+      font-size: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "";
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform 180ms ease;
+    }
+
+    details[open] summary::after {
+      transform: rotate(135deg);
+    }
+
+    summary:hover,
+    details[open] summary {
+      background: #eaf2ff;
+    }
+
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: -3px;
+    }
+
+    .definitions {
+      padding: 12px 24px 24px;
+      border-top: 1px solid #d7e1ee;
+      color: #405773;
+    }
+
+    .definitions dt {
+      margin-top: 18px;
+      color: #102b50;
+      font-weight: bold;
+    }
+
+    .definitions dd {
+      margin: 6px 0 0;
+    }
+
+    footer {
+      padding: 32px 24px;
+      background: #102b50;
+      color: white;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    footer a {
+      color: white;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 20px;
+      }
+
+      main {
+        padding-top: 40px;
+      }
+
+      summary {
+        padding: 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      summary::after {
+        transition: none;
+      }
+    }
+  .footer-policy-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:16px 40px;width:100%;margin:24px 0 0;padding:0}
+.footer-policy-links a{display:inline-block;padding:6px 0;color:inherit;background:transparent;font-family:Arial,sans-serif;font-size:16px;line-height:1.6;font-weight:400;letter-spacing:0;text-transform:none;text-decoration:none}
+.footer-policy-links a:hover{text-decoration:underline;text-underline-offset:5px}
+.footer-policy-links a:focus-visible{outline:3px solid #93c5fd;outline-offset:4px}.site-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px 40px;padding:32px;background:#102b50;color:white;font-family:Arial,sans-serif;font-size:16px;line-height:1.7}
+.site-footer .footer-policy-links{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:16px 32px;width:auto;margin:0;padding:0;flex:0 1 auto}
+.site-footer .footer-bio{flex:1 1 520px;max-width:none;margin:0;text-align:right}
+@media(max-width:650px){.site-footer{padding:28px 20px}.site-footer .footer-bio{flex-basis:100%}}.site-footer .footer-notice{flex:0 0 100%;width:100%;text-align:right;font-size:14px;line-height:1.7}
+.site-footer .footer-notice p{margin:4px 0 0}</style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="logo" href="index.html">
+      <strong>PHYSICS</strong>
+      <span>YOUR PHYSICS CENTER</span>
+    </a>
+
+    <nav aria-label="Revision resources">
+      <a href="test.html">Test</a>
+     <a href="revision.html">Revision</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Definition Revision</h1>
+  
+    <details>
+      <summary>Motion, mass and forces</summary>
+      <div class="definitions">
+        <p>Definitions will be added here.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Forces, momentum, work and pressure</summary>
+      <div class="definitions">
+        <p>Definitions will be added here.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Thermal and wave</summary>
+      <div class="definitions">
+        <p>Definitions will be added here.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Electricity, Magnetism and EM induction</summary>
+      <div class="definitions">
+        <p>Definitions will be added here.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Particle Physics</summary>
+      <div class="definitions">
+        <p>Definitions will be added here.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Astrophysics</summary>
+      <div class="definitions">
+        <p>Definitions will be added here.</p>
+      </div>
+    </details>
+  </main>
+
+  <footer class="site-footer">
+  <nav class="footer-policy-links" aria-label="Legal information">
+    <a href="legal-terms.html">Legal Terms</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </nav>
+  <p class="footer-bio">© Mr Shu Gu, PGCE, QTS, MA, BSc, Teacher of Physics, EDT Gold Tutor</p>
+  <div class="footer-notice">
+    <p>© 2026 All Rights Reserved.</p>
+    <p>For students' personal, non-commercial revision only. No unauthorised copying, redistribution, commercial use or resale.</p>
+  </div></footer>
+<script src="question-bank.js"></script>
+<script src="revision-bank.js"></script>
+</body>
+</html>
+
+
+
+
+
