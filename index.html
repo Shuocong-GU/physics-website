@@ -357,11 +357,42 @@
   text-decoration: none;
 }
 
-.website-links img {
+.website-icon {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin-block: 24px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.website-icon img {
+  position: absolute;
+  top: var(--icon-top);
+  left: var(--icon-left);
   display: block;
-  width: 160px;
-  height: 160px;
-  object-fit: contain;
+  width: var(--icon-width);
+  max-width: none;
+  height: auto;
+}
+
+/* Each source image has different padding around its circular logo. */
+.website-icon--gradegorilla {
+  --icon-top: -25%;
+  --icon-left: -35.7%;
+  --icon-width: 150%;
+}
+
+.website-icon--save-my-exams {
+  --icon-top: -21%;
+  --icon-left: -23.7%;
+  --icon-width: 144.6%;
+}
+
+.website-icon--pmt {
+  --icon-top: -8.2%;
+  --icon-left: -4.1%;
+  --icon-width: 131.5%;
 }
 
 .website-links span {
@@ -460,7 +491,7 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      <img src="gradegorilla.png" alt="Gradegorilla">
+      <span class="website-icon website-icon--gradegorilla"><img src="gradegorilla.png" alt=""></span>
       <span>Gradegorilla</span>
     </a>
 
@@ -469,7 +500,7 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      <img src="savemyexams.png" alt="Save My Exams">
+      <span class="website-icon website-icon--save-my-exams"><img src="savemyexams.png" alt=""></span>
       <span>Save My Exams</span>
     </a>
 
@@ -478,7 +509,7 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      <img src="PMT.png" alt="PMT">
+      <span class="website-icon website-icon--pmt"><img src="PMT.png" alt=""></span>
       <span>PMT</span>
     </a>
   </div>
